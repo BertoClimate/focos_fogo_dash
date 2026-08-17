@@ -1,0 +1,32 @@
+# Exemplo para publicar o dashboard em:
+#   https://focos.cempa.ufg.br
+#
+# O certificado TLS/HTTPS deve ser configurado pela infraestrutura institucional.
+# O Streamlit fica restrito a 127.0.0.1:8501.
+
+server {
+    listen 80;
+    server_name focos.cempa.ufg.br;
+
+    location / {
+        proxy_pass http://127.0.0.1:8501;
+        proxy_http_version 1.1;
+
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_read_timeout 86400;
+        proxy_buffering off;
+
+        # Permite a incorporação somente pelo domínio institucional e pelo próprio subdomínio.
+        proxy_hide_header X-Frame-Options;
+        add_header Content-Security-Policy "frame-ancestors 'self' https://cempa.ufg.br" always;
+    }
+}
+
+# Em produção, a equipe responsável pelo servidor deve adicionar HTTPS/porta 443
+# e o certificado válido para focos.cempa.ufg.br.
