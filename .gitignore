@@ -6,23 +6,27 @@ __pycache__/
 
 # Streamlit local / secrets
 .streamlit/secrets.toml
-
 # Historical data are provisioned on the server and are not versioned
 # (keep data/historico/README.md in Git)
-data/historico/*.csv
 data/historico/*.zip
-
 # Downloaded/current data and generated snapshots
 data/cache/*
 !data/cache/.gitkeep
 data/dashboard/*
 !data/dashboard/.gitkeep
-
 # Logs
 *.log
-
 # System / editors
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+# Dados gerados automaticamente
+data/cache/**
+data/dashboard/*.sqlite
+data/dashboard/*.sqlite.tmp
+# Não enviar credenciais Streamlit
+# Manter estrutura
+# Dados históricos DEVEM ir para o Git
+!data/historico/
+!data/historico/*.csv
